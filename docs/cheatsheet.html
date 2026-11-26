@@ -4,22 +4,44 @@
     <meta charset="UTF-8">
     <title>cheatsheet</title>
     <style>
+      /* css reset */
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      * {
+        margin: 0;
+      }
+
+      body {
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      img, picture, video, canvas, svg {
+        display: block;
+        max-width: 100%;
+      }
+
       pre {
         border: solid gray 2px;
+        white-space: pre-line;
+      }
       .card {
         padding: 6px 12px;
         width: auto;
-        border: solid gray;
-        border-radius: 10px;
+        border-bottom: solid gray;
+        /*border-radius: 10px;*/
       }
       .detail-block {
         display: flex;
         flex: 1;
       }
       .demo-image {
-        width: 7rem;
+        margin-left: 1rem;
+        width: 20%;
         border-radius: 10px;
-        border: solid gray;
+        /* border: solid gray; */
       }
     </style>
   </head>
@@ -38,6 +60,16 @@
                 主にタイトルやセクションなど<br>
                 大きな見出しを書く時に使用する。
               </p>
+            <pre>
+              <code>
+                &lt;h1&gt;h1&lt;/h1&gt;
+                &lt;h2&gt;h2&lt;/h2&gt;
+                &lt;h3&gt;h3&lt;/h3&gt;
+                &lt;h4&gt;h4&lt;/h4&gt;
+                &lt;h5&gt;h5&lt;/h5&gt;
+                &lt;h6&gt;h6&lt;/h6&gt;
+              </code>
+            </pre>
               <a href="https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/Heading_Elements">
                 MDN Document
               </a>
@@ -53,17 +85,6 @@
             <p>レギュラーサイズの文字。<br>
             主に本文を書く時に使用される。
             </p>
-            <pre>
-              <code>
-                # example codes
-                &lt;h1&gt;h1&lt;/h1&gt;
-                &lt;h2&gt;h2&lt;/h2&gt;
-                &lt;h3&gt;h3&lt;/h3&gt;
-                &lt;h4&gt;h4&lt;/h4&gt;
-                &lt;h5&gt;h5&lt;/h5&gt;
-                &lt;h6&gt;h6&lt;/h6&gt;
-              </code>
-            </pre>
           </div>
         </div>
 
