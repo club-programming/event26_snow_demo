@@ -6,6 +6,20 @@
     <style>
       pre {
         border: solid gray 2px;
+      .card {
+        padding: 6px 12px;
+        width: auto;
+        border: solid gray;
+        border-radius: 10px;
+      }
+      .detail-block {
+        display: flex;
+        flex: 1;
+      }
+      .demo-image {
+        width: 7rem;
+        border-radius: 10px;
+        border: solid gray;
       }
     </style>
   </head>
@@ -17,11 +31,18 @@
         <div class="card">
           <h3>h1 ~ 6</h3>
           <div class="detail-block">
-            <img src="">
-            <p>文字の大きさを6段階に変更できる。<br>
-            1が最も大きく、6が最も小さい<br>
-            主にタイトルやセクションなど大きな見出しを書く時に使用する。
-            </p>
+            <div>
+              <p>
+                文字の大きさを6段階に変更できる。<br>
+                1が最も大きく、6が最も小さい<br>
+                主にタイトルやセクションなど<br>
+                大きな見出しを書く時に使用する。
+              </p>
+              <a href="https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/Heading_Elements">
+                MDN Document
+              </a>
+            </div>
+            <img class="demo-image" src="img/section-el.png">
           </div>
         </div>
 
