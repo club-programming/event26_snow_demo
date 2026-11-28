@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        /* 基本的なリセット例 */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        * {
+            margin: 0;
+        }
+
+        body {
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img,
+        picture,
+        video,
+        canvas,
+        svg {
+            display: block;
+            max-width: 100%;
+        }
+
+        /*
+        .demo-image {
+            border-right: solid black 3px;
+            flex: initial;
+            padding: 4px;
+            height: 200px;
+        }
+        */
+        
+        @keyframes fade-in {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .demo-image {
+          animation: fade-in 3s ease-out infinite;
+        }
+
+        .temp-text {
+            color: #9932cc;
+        }
+
+        .demo-image-box {
+            padding: 12px;
+        }
+
+        /*
+        .flex-item {
+            display: flex;
+            flex-direction: column  ;
+            width: 300px;
+            font-weight: bold;
+            margin: 0px 12px;
+        }
+
+        .one {
+            flex: 1;
+            text-align: end;
+            writing-mode: sideways-lr;
+        }
+
+        .two {
+            flex: 1;
+            text-align: center;
+            writing-mode: vertical-lr;
+        }
+
+        .three {
+            flex: 1;
+            text-align: end;
+            writing-mode: sideways-lr;
+        }
+        */
+    </style> 
+</head>
+
+<body>
+    <div class="demo-image-box">
+        <img src="img/temp.png" class="demo-image">
+        <!-- <div class="flex-item"> -->
+        <!--     <p class="one"></p> -->
+        <!--     <p class="two">300px</p> -->
+        <!--     <p class="three"><----</p> -->
+        <!-- </div> -->
+    </div>
+    <div>
+        <img src="img/temp.png">
+    </div>
+    <h1 class="temp-text">Color</h1>
+</body>
+
+</html>
