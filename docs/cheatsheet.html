@@ -36,7 +36,7 @@
 
             pre {
                 border: solid gray 2px;
-                padding-left: 4px;
+                padding-left: 16px;
                 white-space: pre-line;
             }
 
@@ -47,6 +47,7 @@
             h2 {
                 padding: 6px 12px;
                 border-bottom: solid #2f4f4f 5px;
+                width: 70%;
             }
 
             a {
@@ -55,16 +56,35 @@
                 text-decoration: none;
             }
 
+            .view-container {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .html-container {
+                width: 60vw;
+            }
+
+            .css-container {
+                width: 60vw;
+            }
+
             .card {
                 padding: 6px 12px;
-                width: auto;
+                width: 100%;
                 border-bottom: solid gray 2px;
             }
 
             .detail-block {
                 display: flex;
-                flex: 1;
                 align-items: flex-end;
+            }
+
+            .detail {
+                width: 50%;
+                align-self: start;
             }
 
             .demo {
@@ -170,6 +190,20 @@
                 writing-mode: sideways-lr;
             }
 
+            @media (max-width: 816px) {
+              .view-container {
+                align-items: start;
+              }
+
+              .html-container {
+                width: 100%;
+              }
+
+              .css-container {
+                width: 100%;
+              }
+            }
+
             /* material symbols */
             .material-symbols-outlined {
                 font-size: 18px;
@@ -189,7 +223,7 @@
                 <div class="card">
                     <h3>h1 ~ 6</h3>
                     <div class="detail-block">
-                        <div>
+                        <div class="detail">
                             <p>
                                 文字の大きさを6段階に変更できる。<br />
                                 1が最も大きく、6が最も小さい<br />
@@ -223,36 +257,34 @@
                 <div class="card">
                     <h3>p</h3>
                     <div class="detail-block">
-                        <div class="detail-block">
-                            <div>
-                                <p>
-                                    段落の要素。<br />
-                                    主に本文を書く時に使用される。
-                                </p>
-                                <p>
-                                    詳細
-                                    <a href="https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/p">
-                                        MDN Document <span class="material-symbols-outlined">open_in_new</span>
-                                    </a>
-                                </p>
-                                <pre>
-                                    <code>
-                                      コード例
-                                      
-                                      &lt;p&gt;MDNはWeb開発の様々なリソースを提供している。&lt;/p&gt;
-                                      
-                                    </code>
-                                </pre>
-                            </div>
-                            <p class="demo">MDNはWeb開発の様々なリソースを提供している。</p>
+                        <div class="detail">
+                            <p>
+                                段落の要素。<br />
+                                主に本文を書く時に使用される。
+                            </p>
+                            <p>
+                                詳細
+                                <a href="https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/p">
+                                    MDN Document <span class="material-symbols-outlined">open_in_new</span>
+                                </a>
+                            </p>
+                            <pre>
+                                <code>
+                                  コード例
+                                  
+                                  &lt;p&gt;MDNはWeb開発の様々なリソースを提供している。&lt;/p&gt;
+                                  
+                                </code>
+                            </pre>
                         </div>
+                        <p class="demo">MDNはWeb開発の様々なリソースを提供している。</p>
                     </div>
                 </div>
 
                 <div class="card">
                     <h3>a</h3>
                     <div class="detail-block">
-                        <div>
+                        <div class="detail">
                             <p>
                                 リンクを作成する要素。<br />
                                 href 属性に移動先の URL を指定する。<br />
@@ -280,7 +312,7 @@
                 <div class="card">
                     <h3>br</h3>
                     <div class="detail-block">
-                        <div>
+                        <div class="detail">
                             <p>
                                 改行を入れる要素。<br />
                                 終了タグを持たない空要素で、&lt;br&gt; とだけ書く。<br />
@@ -308,7 +340,7 @@
                 <div class="card">
                     <h3>img</h3>
                     <div class="detail-block">
-                        <div>
+                        <div class="detail">
                             <p>
                                 画像を表示する要素。<br />
                                 src 属性に画像のパスを、alt 属性に代替テキストを指定する。<br />
@@ -335,7 +367,7 @@
                 <div class="card">
                     <h3>div</h3>
                     <div class="detail-block">
-                        <div>
+                        <div class="detail">
                             <p>
                                 汎用的なブロックコンテナの要素。<br />
                                 それ自体に特別な意味はなく、<br />
@@ -369,7 +401,7 @@
                 <div class="card">
                     <h3>background</h3>
                     <div class="detail-block">
-                        <div>
+                        <div class="detail">
                             <p>
                                 背景をまとめて指定できるショートハンド。<br />
                                 背景色・背景画像・位置・繰り返し・サイズなどを<br />
@@ -397,7 +429,7 @@
                 <div class="card">
                     <h3>transform</h3>
                     <div class="detail-block">
-                        <div>
+                        <div class="detail">
                             <p>
                                 要素を移動・回転・拡大縮小・傾斜させる。<br />
                                 translate()・rotate()・scale()・skew() などを<br />
@@ -426,7 +458,7 @@
                 <div class="card">
                     <h3>filter</h3>
                     <div class="detail-block">
-                        <div>
+                        <div class="detail">
                             <p>
                                 要素にぼかしや明るさ・彩度などの効果をかける。<br />
                                 blur()・brightness()・grayscale() などを<br />
@@ -455,7 +487,7 @@
                 <div class="card">
                     <h3>color</h3>
                     <div class="detail-block">
-                        <div>
+                        <div class="detail">
                             <p>
                                 文字の色を指定する。<br />
                                 色名・#rrggbb・rgb()・hsl() などで指定できる。<br />
@@ -482,7 +514,7 @@
                 <div class="card">
                     <h3>width</h3>
                     <div class="detail-block">
-                        <div>
+                        <div class="detail">
                             <p>
                                 要素の幅を指定する。<br />
                                 px や %、vw などの単位や、auto が使える。<br />
@@ -516,7 +548,7 @@
                 <div class="card">
                     <h3>height</h3>
                     <div class="detail-block">
-                        <div>
+                        <div class="detail">
                             <p>
                                 要素の高さを指定する。<br />
                                 px や %、vh などの単位や、auto が使える。<br />
@@ -550,7 +582,7 @@
                 <div class="card">
                     <h3>animation</h3>
                     <div class="detail-block">
-                        <div>
+                        <div class="detail">
                             <p>
                                 アニメーションをまとめて指定できるショートハンド。<br />
                                 @keyframes で定義した名前・再生時間・イージング・<br />
