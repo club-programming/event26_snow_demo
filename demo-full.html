@@ -37,27 +37,12 @@
     /* 星: 1px の点に box-shadow を大量に付けると星がいっぱいできる */
     .stars {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 1px;
-      height: 1px;
-      background: transparent;
-      box-shadow:
-        60px 60px rgba(255, 255, 255, 0.7),
-        140px 30px rgba(255, 255, 255, 0.35),
-        215px 120px rgba(255, 255, 255, 0.6),
-        320px 70px rgba(255, 255, 255, 0.45),
-        400px 160px rgba(255, 255, 255, 0.3),
-        480px 210px rgba(255, 255, 255, 0.45),
-        520px 40px rgba(255, 255, 255, 0.65),
-        610px 140px rgba(255, 255, 255, 0.4),
-        700px 90px rgba(255, 255, 255, 0.55),
-        760px 230px rgba(255, 255, 255, 0.35),
-        820px 170px rgba(255, 255, 255, 0.3),
-        900px 60px rgba(255, 255, 255, 0.5),
-        980px 190px rgba(255, 255, 255, 0.5),
-        1010px 130px rgba(255, 255, 255, 0.4),
-        1100px 90px rgba(255, 255, 255, 0.6);
+      inset: 0 0 auto;
+      height: 240px;
+      background:
+        radial-gradient(circle at 60px 60px, rgb(255 255 255 / 70%) 1px, transparent 1.5px) 0 0 / 257px 147px repeat,
+        radial-gradient(circle at 140px 30px, rgb(255 255 255 / 35%) 1px, transparent 1.5px) 0 0 / 311px 193px repeat,
+        radial-gradient(circle at 215px 120px, rgb(255 255 255 / 60%) 1px, transparent 1.5px) 0 0 / 359px 211px repeat;
     }
 
     /* 親の flake は「落下」を受け持つ */
