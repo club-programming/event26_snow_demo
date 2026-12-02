@@ -1,36 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <title>Step 2 — 雪を落とす</title>
-  <style>
-    body {
-      margin: 0;
-      height: 100vh;
-      overflow: hidden;
-      background: #16264d;
-    }
+    <head>
+        <meta charset="UTF-8" />
+        <title>Step 2 — 雪を落とす</title>
+        <style>
+            body {
+                margin: 0;
+                height: 100vh;
+                overflow: hidden;
+                background: #16264d;
+            }
 
-    .snow {
-      position: absolute;
-      top: -10px;
-      left: 50%;
-      width: 10px;
-      height: 10px;
-      background: #fff;
-      border-radius: 50%;
+            .snow {
+                /* どこでも要素を置けるようにする */
+                position: absolute;
+                /* 画面の1番上からさらに10px上(画面外) */
+                top: -10px;
+                left: 50%;
+                width: 10px;
+                height: 10px;
+                background: #fff;
+                border-radius: 50%;
 
-      animation: fall 6s linear infinite;
-    }
+                animation: fall 6s linear infinite;
+            }
 
-    @keyframes fall {
-      to {
-        transform: translateY(110vh);
-      }
-    }
-  </style>
-</head>
-<body>
-  <div class="snow"></div>
-</body>
+            /* fall という動き方を設定している */
+            @keyframes fall {
+                from {
+                    transform: translateY(0vh);
+                }
+                to {
+                    transform: translateY(110vh);
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <!-- 雪の実体 -->
+        <div class="snow"></div>
+    </body>
 </html>

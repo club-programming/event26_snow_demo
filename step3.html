@@ -1,67 +1,141 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-<head>
-<meta charset="UTF-8">
-<title>Step 3 — 雪を30枚に増やす</title>
-<style>
-  /* ここまでの CSS は Step 2 と同じ。何も変えない */
-  body {
-    margin: 0;
-    height: 100vh;
-    overflow: hidden;
-    background: #16264d;
-  }
+    <head>
+        <meta charset="UTF-8" />
+        <title>Step 3 — 雪を30枚に増やす</title>
+        <style>
+            /* ここまでの CSS は Step 2 と同じ。何も変えない */
+            body {
+                margin: 0;
+                height: 100vh;
+                overflow: hidden;
+                background: #16264d;
+            }
 
-  .snow {
-    position: absolute;
-    top: -10px;
-    width: 10px;
-    height: 10px;
-    background: #fff;
-    border-radius: 50%;
-    animation: fall 6s linear infinite;
-  }
+            .snow {
+                position: absolute;
+                top: -10px;
+                width: 10px;
+                height: 10px;
+                background: #fff;
+                border-radius: 50%;
+                animation: fall 6s linear infinite;
+            }
 
-  @keyframes fall {
-    to { transform: translateY(110vh); }
-  }
-</style>
-</head>
-<body>
-  <!-- この行をコピペして増やして、数字をいじる。
+            @keyframes fall {
+                to {
+                    transform: translateY(110vh);
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <!-- この行をコピペして増やして、数字をいじる。
        left     : 横の位置 (0〜100%)
        duration : 落ちる速さ (大きいほどゆっくり)
        delay    : マイナス = 「前から降っていた」状態 (省略してもいい)
        発展: width: 16px; height: 16px; を足すと大きな雪になる -->
-  <div class="snow" style="left: 2%; animation-duration: 6s; animation-delay: -3s"></div>
-  <div class="snow" style="left: 8%; animation-duration: 9s"></div>
-  <div class="snow" style="left: 15%; animation-duration: 5s; animation-delay: -7s"></div>
-  <div class="snow" style="left: 21%; animation-duration: 7s; animation-delay: -1s"></div>
-  <div class="snow" style="left: 27%; animation-duration: 10s; animation-delay: -4s"></div>
-  <div class="snow" style="left: 33%; animation-duration: 6s; animation-delay: -8s"></div>
-  <div class="snow" style="left: 39%; animation-duration: 8s"></div>
-  <div class="snow" style="left: 45%; animation-duration: 5s; animation-delay: -2s"></div>
-  <div class="snow" style="left: 51%; animation-duration: 9s; animation-delay: -5s"></div>
-  <div class="snow" style="left: 57%; animation-duration: 7s; animation-delay: -9s"></div>
-  <div class="snow" style="left: 63%; animation-duration: 6s; animation-delay: -1s"></div>
-  <div class="snow" style="left: 69%; animation-duration: 10s; animation-delay: -6s"></div>
-  <div class="snow" style="left: 75%; animation-duration: 8s; animation-delay: -3s"></div>
-  <div class="snow" style="left: 81%; animation-duration: 5s"></div>
-  <div class="snow" style="left: 87%; animation-duration: 9s; animation-delay: -8s"></div>
-  <div class="snow" style="left: 93%; animation-duration: 7s; animation-delay: -2s"></div>
-  <div class="snow" style="left: 5%; animation-duration: 8s; animation-delay: -5s"></div>
-  <div class="snow" style="left: 12%; animation-duration: 6s; animation-delay: -9s"></div>
-  <div class="snow" style="left: 18%; animation-duration: 10s"></div>
-  <div class="snow" style="left: 25%; animation-duration: 5s; animation-delay: -4s"></div>
-  <div class="snow" style="left: 31%; animation-duration: 9s; animation-delay: -1s"></div>
-  <div class="snow" style="left: 37%; animation-duration: 7s; animation-delay: -7s"></div>
-  <div class="snow" style="left: 43%; animation-duration: 6s"></div>
-  <div class="snow" style="left: 49%; animation-duration: 8s; animation-delay: -2s"></div>
-  <div class="snow" style="left: 55%; animation-duration: 5s; animation-delay: -6s"></div>
-  <div class="snow" style="left: 61%; animation-duration: 10s; animation-delay: -3s"></div>
-  <div class="snow" style="left: 67%; animation-duration: 6s; animation-delay: -8s"></div>
-  <div class="snow" style="left: 73%; animation-duration: 9s"></div>
-  <div class="snow" style="left: 79%; animation-duration: 7s; animation-delay: -5s"></div>
-  <div class="snow" style="left: 91%; animation-duration: 8s; animation-delay: -1s"></div>
-</body>
+        <div
+            class="snow"
+            style="left: 2%; animation-duration: 6s; animation-delay: -3s"
+        ></div>
+        <div class="snow" style="left: 8%; animation-duration: 9s"></div>
+        <div
+            class="snow"
+            style="left: 15%; animation-duration: 5s; animation-delay: -7s"
+        ></div>
+        <div
+            class="snow"
+            style="left: 21%; animation-duration: 7s; animation-delay: -1s"
+        ></div>
+        <div
+            class="snow"
+            style="left: 27%; animation-duration: 10s; animation-delay: -4s"
+        ></div>
+        <div
+            class="snow"
+            style="left: 33%; animation-duration: 6s; animation-delay: -8s"
+        ></div>
+        <div class="snow" style="left: 39%; animation-duration: 8s"></div>
+        <div
+            class="snow"
+            style="left: 45%; animation-duration: 5s; animation-delay: -2s"
+        ></div>
+        <div
+            class="snow"
+            style="left: 51%; animation-duration: 9s; animation-delay: -5s"
+        ></div>
+        <div
+            class="snow"
+            style="left: 57%; animation-duration: 7s; animation-delay: -9s"
+        ></div>
+        <div
+            class="snow"
+            style="left: 63%; animation-duration: 6s; animation-delay: -1s"
+        ></div>
+        <div
+            class="snow"
+            style="left: 69%; animation-duration: 10s; animation-delay: -6s"
+        ></div>
+        <div
+            class="snow"
+            style="left: 75%; animation-duration: 8s; animation-delay: -3s"
+        ></div>
+        <div class="snow" style="left: 81%; animation-duration: 5s"></div>
+        <div
+            class="snow"
+            style="left: 87%; animation-duration: 9s; animation-delay: -8s"
+        ></div>
+        <div
+            class="snow"
+            style="left: 93%; animation-duration: 7s; animation-delay: -2s"
+        ></div>
+        <div
+            class="snow"
+            style="left: 5%; animation-duration: 8s; animation-delay: -5s"
+        ></div>
+        <div
+            class="snow"
+            style="left: 12%; animation-duration: 6s; animation-delay: -9s"
+        ></div>
+        <div class="snow" style="left: 18%; animation-duration: 10s"></div>
+        <div
+            class="snow"
+            style="left: 25%; animation-duration: 5s; animation-delay: -4s"
+        ></div>
+        <div
+            class="snow"
+            style="left: 31%; animation-duration: 9s; animation-delay: -1s"
+        ></div>
+        <div
+            class="snow"
+            style="left: 37%; animation-duration: 7s; animation-delay: -7s"
+        ></div>
+        <div class="snow" style="left: 43%; animation-duration: 6s"></div>
+        <div
+            class="snow"
+            style="left: 49%; animation-duration: 8s; animation-delay: -2s"
+        ></div>
+        <div
+            class="snow"
+            style="left: 55%; animation-duration: 5s; animation-delay: -6s"
+        ></div>
+        <div
+            class="snow"
+            style="left: 61%; animation-duration: 10s; animation-delay: -3s"
+        ></div>
+        <div
+            class="snow"
+            style="left: 67%; animation-duration: 6s; animation-delay: -8s"
+        ></div>
+        <div class="snow" style="left: 73%; animation-duration: 9s"></div>
+        <div
+            class="snow"
+            style="left: 79%; animation-duration: 7s; animation-delay: -5s"
+        ></div>
+        <div
+            class="snow"
+            style="left: 91%; animation-duration: 8s; animation-delay: -1s"
+        ></div>
+    </body>
 </html>
