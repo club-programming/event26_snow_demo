@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
-<meta charset="UTF-8">
-<title>完成見本（フル版）— CSS だけで降る雪</title>
-<style>
-  /* ---------------------------------------------------------------
+  <meta charset="UTF-8">
+  <title>完成見本（フル版）— CSS だけで降る雪</title>
+  <style>
+    /* ---------------------------------------------------------------
      イベント冒頭の「完成見本」。参加者に作ってもらうのは
      この中の簡単な部分（Step 1〜3）。
 
@@ -15,139 +16,358 @@
        - 星は box-shadow の技（1px の点に影を大量に付ける）
      --------------------------------------------------------------- */
 
-  body {
-    margin: 0;
-    height: 100vh;
-    overflow: hidden;
-    background: linear-gradient(180deg, #0a1128, #16264d 60%, #1e3a5f);
-  }
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(180deg, #0a1128, #16264d 60%, #1e3a5f);
+    }
 
-  .moon {
-    position: absolute;
-    top: 10%;
-    right: 12%;
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    background: #f4f1de;
-    box-shadow: 0 0 60px 20px rgba(244, 241, 222, 0.25);
-  }
+    .moon {
+      position: absolute;
+      top: 10%;
+      right: 12%;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #f4f1de;
+      box-shadow: 0 0 60px 20px rgba(244, 241, 222, 0.25);
+    }
 
-  /* 星: 1px の点に box-shadow を大量に付けると星がいっぱいできる */
-  .stars {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 1px;
-    height: 1px;
-    background: transparent;
-    box-shadow:
-      60px   60px  rgba(255, 255, 255, 0.7),
-      140px  30px  rgba(255, 255, 255, 0.35),
-      215px  120px rgba(255, 255, 255, 0.6),
-      320px  70px  rgba(255, 255, 255, 0.45),
-      400px  160px rgba(255, 255, 255, 0.3),
-      480px  210px rgba(255, 255, 255, 0.45),
-      520px  40px  rgba(255, 255, 255, 0.65),
-      610px  140px rgba(255, 255, 255, 0.4),
-      700px  90px  rgba(255, 255, 255, 0.55),
-      760px  230px rgba(255, 255, 255, 0.35),
-      820px  170px rgba(255, 255, 255, 0.3),
-      900px  60px  rgba(255, 255, 255, 0.5),
-      980px  190px rgba(255, 255, 255, 0.5),
-      1010px 130px rgba(255, 255, 255, 0.4),
-      1100px 90px  rgba(255, 255, 255, 0.6);
-  }
+    /* 星: 1px の点に box-shadow を大量に付けると星がいっぱいできる */
+    .stars {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1px;
+      height: 1px;
+      background: transparent;
+      box-shadow:
+        60px 60px rgba(255, 255, 255, 0.7),
+        140px 30px rgba(255, 255, 255, 0.35),
+        215px 120px rgba(255, 255, 255, 0.6),
+        320px 70px rgba(255, 255, 255, 0.45),
+        400px 160px rgba(255, 255, 255, 0.3),
+        480px 210px rgba(255, 255, 255, 0.45),
+        520px 40px rgba(255, 255, 255, 0.65),
+        610px 140px rgba(255, 255, 255, 0.4),
+        700px 90px rgba(255, 255, 255, 0.55),
+        760px 230px rgba(255, 255, 255, 0.35),
+        820px 170px rgba(255, 255, 255, 0.3),
+        900px 60px rgba(255, 255, 255, 0.5),
+        980px 190px rgba(255, 255, 255, 0.5),
+        1010px 130px rgba(255, 255, 255, 0.4),
+        1100px 90px rgba(255, 255, 255, 0.6);
+    }
 
-  /* 親の flake は「落下」を受け持つ */
-  .flake {
-    position: absolute;
-    top: -20px;
-    animation: fall 10s linear infinite;
-  }
+    /* 親の flake は「落下」を受け持つ */
+    .flake {
+      position: absolute;
+      top: -20px;
+      animation: fall 10s linear infinite;
+    }
 
-  /* 子の dot は「ゆれ」を受け持つ */
-  .dot {
-    display: block;
-    border-radius: 50%;
-    background: #fff;
-    filter: blur(2px);
-  }
+    /* 子の dot は「ゆれ」を受け持つ */
+    .dot {
+      display: block;
+      border-radius: 50%;
+      background: #fff;
+      filter: blur(2px);
+    }
 
-  @keyframes fall {
-    to { transform: translateY(110vh); }
-  }
-  @keyframes sway-s { from { transform: translateX(-6px); }  to { transform: translateX(6px); } }
-  @keyframes sway-m { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
-  @keyframes sway-l { from { transform: translateX(-26px); } to { transform: translateX(26px); } }
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
 
-  /* 3つのレイヤー: 遠い雪は 小さく・薄く・ゆっくり。近い雪は 大きく・速く */
-  .far .dot {
-    width: 3px; height: 3px;
-    opacity: 0.45;
-    filter: blur(0.6px);
-    animation: sway-s 6s ease-in-out infinite alternate;
-  }
-  .far .flake { animation-duration: 22s; }
+    @keyframes sway-s {
+      from {
+        transform: translateX(-6px);
+      }
 
-  .mid .dot {
-    width: 6px; height: 6px;
-    opacity: 0.75;
-    animation: sway-m 4.5s ease-in-out infinite alternate;
-  }
-  .mid .flake { animation-duration: 13s; }
+      to {
+        transform: translateX(6px);
+      }
+    }
 
-  .near .dot {
-    width: 12px; height: 12px;
-    animation: sway-l 3s ease-in-out infinite alternate;
-  }
-  .near .flake { animation-duration: 8s; }
+    @keyframes sway-m {
+      from {
+        transform: translateX(-14px);
+      }
 
-  /* ================================================================
+      to {
+        transform: translateX(14px);
+      }
+    }
+
+    @keyframes sway-l {
+      from {
+        transform: translateX(-26px);
+      }
+
+      to {
+        transform: translateX(26px);
+      }
+    }
+
+    /* 3つのレイヤー: 遠い雪は 小さく・薄く・ゆっくり。近い雪は 大きく・速く */
+    .far .dot {
+      width: 3px;
+      height: 3px;
+      opacity: 0.45;
+      filter: blur(0.6px);
+      animation: sway-s 6s ease-in-out infinite alternate;
+    }
+
+    .far .flake {
+      animation-duration: 22s;
+    }
+
+    .mid .dot {
+      width: 6px;
+      height: 6px;
+      opacity: 0.75;
+      animation: sway-m 4.5s ease-in-out infinite alternate;
+    }
+
+    .mid .flake {
+      animation-duration: 13s;
+    }
+
+    .near .dot {
+      width: 12px;
+      height: 12px;
+      animation: sway-l 3s ease-in-out infinite alternate;
+    }
+
+    .near .flake {
+      animation-duration: 8s;
+    }
+
+    /* ================================================================
      ここから下は「各雪片の個別設定」。
      36枚ぶんを手で書くのはかなり大変。
      JS ならこのセクション全体が数行になる → demo-js.html
      ================================================================ */
-  .far .flake:nth-child(1)  { left: 2%;  animation-duration: 28s; animation-delay: -18s; }
-  .far .flake:nth-child(2)  { left: 10%; animation-duration: 22s; animation-delay: -5s; }
-  .far .flake:nth-child(3)  { left: 18%; animation-duration: 25s; animation-delay: -11s; }
-  .far .flake:nth-child(4)  { left: 26%; animation-duration: 30s; animation-delay: -2s; }
-  .far .flake:nth-child(5)  { left: 34%; animation-duration: 20s; animation-delay: -14s; }
-  .far .flake:nth-child(6)  { left: 42%; animation-duration: 27s; animation-delay: -8s; }
-  .far .flake:nth-child(7)  { left: 50%; animation-duration: 23s; animation-delay: -20s; }
-  .far .flake:nth-child(8)  { left: 58%; animation-duration: 19s; animation-delay: -6s; }
-  .far .flake:nth-child(9)  { left: 66%; animation-duration: 29s; animation-delay: -15s; }
-  .far .flake:nth-child(10) { left: 74%; animation-duration: 24s; animation-delay: -9s; }
-  .far .flake:nth-child(11) { left: 82%; animation-duration: 21s; animation-delay: -3s; }
-  .far .flake:nth-child(12) { left: 90%; animation-duration: 26s; animation-delay: -12s; }
+    .far .flake:nth-child(1) {
+      left: 2%;
+      animation-duration: 28s;
+      animation-delay: -18s;
+    }
 
-  .mid .flake:nth-child(1)  { left: 5%;  animation-duration: 15s; animation-delay: -7s; }
-  .mid .flake:nth-child(2)  { left: 13%; animation-duration: 11s; animation-delay: -3s; }
-  .mid .flake:nth-child(3)  { left: 21%; animation-duration: 16s; animation-delay: -10s; }
-  .mid .flake:nth-child(4)  { left: 29%; animation-duration: 12s; animation-delay: -5s; }
-  .mid .flake:nth-child(5)  { left: 37%; animation-duration: 14s; animation-delay: -1s; }
-  .mid .flake:nth-child(6)  { left: 45%; animation-duration: 10s; animation-delay: -8s; }
-  .mid .flake:nth-child(7)  { left: 53%; animation-duration: 16s; animation-delay: -4s; }
-  .mid .flake:nth-child(8)  { left: 61%; animation-duration: 13s; animation-delay: -11s; }
-  .mid .flake:nth-child(9)  { left: 69%; animation-duration: 11s; animation-delay: -6s; }
-  .mid .flake:nth-child(10) { left: 77%; animation-duration: 15s; animation-delay: -2s; }
-  .mid .flake:nth-child(11) { left: 85%; animation-duration: 12s; animation-delay: -9s; }
-  .mid .flake:nth-child(12) { left: 93%; animation-duration: 14s; animation-delay: -12s; }
+    .far .flake:nth-child(2) {
+      left: 10%;
+      animation-duration: 22s;
+      animation-delay: -5s;
+    }
 
-  .near .flake:nth-child(1)  { left: 1%;  animation-duration: 7s;  animation-delay: -4s; }
-  .near .flake:nth-child(2)  { left: 9%;  animation-duration: 9s;  animation-delay: -1s; }
-  .near .flake:nth-child(3)  { left: 17%; animation-duration: 6s;  animation-delay: -6s; }
-  .near .flake:nth-child(4)  { left: 25%; animation-duration: 10s; animation-delay: -3s; }
-  .near .flake:nth-child(5)  { left: 33%; animation-duration: 8s;  animation-delay: -7s; }
-  .near .flake:nth-child(6)  { left: 41%; animation-duration: 5s;  animation-delay: -2s; }
-  .near .flake:nth-child(7)  { left: 49%; animation-duration: 9s;  animation-delay: -5s; }
-  .near .flake:nth-child(8)  { left: 57%; animation-duration: 7s;  animation-delay: -8s; }
-  .near .flake:nth-child(9)  { left: 65%; animation-duration: 10s; animation-delay: -1s; }
-  .near .flake:nth-child(10) { left: 73%; animation-duration: 6s;  animation-delay: -6s; }
-  .near .flake:nth-child(11) { left: 81%; animation-duration: 8s;  animation-delay: -3s; }
-  .near .flake:nth-child(12) { left: 89%; animation-duration: 5s;  animation-delay: -7s; }
-</style>
+    .far .flake:nth-child(3) {
+      left: 18%;
+      animation-duration: 25s;
+      animation-delay: -11s;
+    }
+
+    .far .flake:nth-child(4) {
+      left: 26%;
+      animation-duration: 30s;
+      animation-delay: -2s;
+    }
+
+    .far .flake:nth-child(5) {
+      left: 34%;
+      animation-duration: 20s;
+      animation-delay: -14s;
+    }
+
+    .far .flake:nth-child(6) {
+      left: 42%;
+      animation-duration: 27s;
+      animation-delay: -8s;
+    }
+
+    .far .flake:nth-child(7) {
+      left: 50%;
+      animation-duration: 23s;
+      animation-delay: -20s;
+    }
+
+    .far .flake:nth-child(8) {
+      left: 58%;
+      animation-duration: 19s;
+      animation-delay: -6s;
+    }
+
+    .far .flake:nth-child(9) {
+      left: 66%;
+      animation-duration: 29s;
+      animation-delay: -15s;
+    }
+
+    .far .flake:nth-child(10) {
+      left: 74%;
+      animation-duration: 24s;
+      animation-delay: -9s;
+    }
+
+    .far .flake:nth-child(11) {
+      left: 82%;
+      animation-duration: 21s;
+      animation-delay: -3s;
+    }
+
+    .far .flake:nth-child(12) {
+      left: 90%;
+      animation-duration: 26s;
+      animation-delay: -12s;
+    }
+
+    .mid .flake:nth-child(1) {
+      left: 5%;
+      animation-duration: 15s;
+      animation-delay: -7s;
+    }
+
+    .mid .flake:nth-child(2) {
+      left: 13%;
+      animation-duration: 11s;
+      animation-delay: -3s;
+    }
+
+    .mid .flake:nth-child(3) {
+      left: 21%;
+      animation-duration: 16s;
+      animation-delay: -10s;
+    }
+
+    .mid .flake:nth-child(4) {
+      left: 29%;
+      animation-duration: 12s;
+      animation-delay: -5s;
+    }
+
+    .mid .flake:nth-child(5) {
+      left: 37%;
+      animation-duration: 14s;
+      animation-delay: -1s;
+    }
+
+    .mid .flake:nth-child(6) {
+      left: 45%;
+      animation-duration: 10s;
+      animation-delay: -8s;
+    }
+
+    .mid .flake:nth-child(7) {
+      left: 53%;
+      animation-duration: 16s;
+      animation-delay: -4s;
+    }
+
+    .mid .flake:nth-child(8) {
+      left: 61%;
+      animation-duration: 13s;
+      animation-delay: -11s;
+    }
+
+    .mid .flake:nth-child(9) {
+      left: 69%;
+      animation-duration: 11s;
+      animation-delay: -6s;
+    }
+
+    .mid .flake:nth-child(10) {
+      left: 77%;
+      animation-duration: 15s;
+      animation-delay: -2s;
+    }
+
+    .mid .flake:nth-child(11) {
+      left: 85%;
+      animation-duration: 12s;
+      animation-delay: -9s;
+    }
+
+    .mid .flake:nth-child(12) {
+      left: 93%;
+      animation-duration: 14s;
+      animation-delay: -12s;
+    }
+
+    .near .flake:nth-child(1) {
+      left: 1%;
+      animation-duration: 7s;
+      animation-delay: -4s;
+    }
+
+    .near .flake:nth-child(2) {
+      left: 9%;
+      animation-duration: 9s;
+      animation-delay: -1s;
+    }
+
+    .near .flake:nth-child(3) {
+      left: 17%;
+      animation-duration: 6s;
+      animation-delay: -6s;
+    }
+
+    .near .flake:nth-child(4) {
+      left: 25%;
+      animation-duration: 10s;
+      animation-delay: -3s;
+    }
+
+    .near .flake:nth-child(5) {
+      left: 33%;
+      animation-duration: 8s;
+      animation-delay: -7s;
+    }
+
+    .near .flake:nth-child(6) {
+      left: 41%;
+      animation-duration: 5s;
+      animation-delay: -2s;
+    }
+
+    .near .flake:nth-child(7) {
+      left: 49%;
+      animation-duration: 9s;
+      animation-delay: -5s;
+    }
+
+    .near .flake:nth-child(8) {
+      left: 57%;
+      animation-duration: 7s;
+      animation-delay: -8s;
+    }
+
+    .near .flake:nth-child(9) {
+      left: 65%;
+      animation-duration: 10s;
+      animation-delay: -1s;
+    }
+
+    .near .flake:nth-child(10) {
+      left: 73%;
+      animation-duration: 6s;
+      animation-delay: -6s;
+    }
+
+    .near .flake:nth-child(11) {
+      left: 81%;
+      animation-duration: 8s;
+      animation-delay: -3s;
+    }
+
+    .near .flake:nth-child(12) {
+      left: 89%;
+      animation-duration: 5s;
+      animation-delay: -7s;
+    }
+  </style>
 </head>
+
 <body>
   <div class="moon"></div>
   <div class="stars"></div>
@@ -197,4 +417,5 @@
     <div class="flake"><span class="dot"></span></div>
   </div>
 </body>
+
 </html>

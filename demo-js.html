@@ -1,33 +1,37 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
-<meta charset="UTF-8">
-<title>発展 — ループで雪を完成させる</title>
-<style>
-  /* CSS は step3.html とほぼ同じ。
+  <meta charset="UTF-8">
+  <title>発展 — ループで雪を完成させる</title>
+  <style>
+    /* CSS は step3.html とほぼ同じ。
      変わるのは「雪を誰が並べるか」だけ。JS に任せる */
-  body {
-    margin: 0;
-    height: 100vh;
-    overflow: hidden;
-    background: #16264d;
-  }
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: #16264d;
+    }
 
-  .snow {
-    position: absolute;
-    top: -20px;
-    width: 10px;
-    height: 10px;
-    background: #fff;
-    border-radius: 50%;
-    animation: fall 6s linear infinite;
-  }
+    .snow {
+      position: absolute;
+      top: -20px;
+      width: 10px;
+      height: 10px;
+      background: #fff;
+      border-radius: 50%;
+      animation: fall 6s linear infinite;
+    }
 
-  @keyframes fall {
-    to { transform: translateY(110vh); }
-  }
-</style>
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+  </style>
 </head>
+
 <body>
   <!-- HTML には雪が1つも書いていない -->
 
@@ -39,13 +43,14 @@
       snow.className = 'snow';                      // 雪のスタイルを付ける
       snow.style.left = Math.random() * 100 + '%';  // 横の位置をランダム (0〜100%)
       snow.style.width = snow.style.height =
-          (Math.random() * 8 + 4) + 'px';           // サイズもランダム (4〜12px)
+        (Math.random() * 8 + 4) + 'px';           // サイズもランダム (4〜12px)
       snow.style.animationDuration =
-          (Math.random() * 6 + 4) + 's';            // 速さもランダム (4〜10秒)
+        (Math.random() * 6 + 4) + 's';            // 速さもランダム (4〜10秒)
       snow.style.animationDelay =
-          -Math.random() * 10 + 's';                // 「前から降っていた」もランダム
+        -Math.random() * 10 + 's';                // 「前から降っていた」もランダム
       document.body.appendChild(snow);              // 画面に置く
     }
   </script>
 </body>
+
 </html>
