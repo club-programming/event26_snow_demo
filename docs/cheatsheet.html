@@ -32,7 +32,17 @@
                 max-width: 100%;
             }
 
-            /* --- */
+            /* material symbols */
+            .material-symbols-outlined {
+                font-size: 18px;
+                font-variation-settings:
+                    "FILL" 0,
+                    "wght" 400,
+                    "GRAD" 0,
+                    "opsz" 20;
+            }
+
+            /* custom css */
 
             pre {
                 border: solid gray 2px;
@@ -118,7 +128,7 @@
             }
 
             .animation-demo {
-                animation: fade-in 3s ease-out infinite;
+                animation: 3s ease-in-out infinite alternate fade-in;
             }
 
             @keyframes fade-in {
@@ -127,6 +137,115 @@
                 }
                 to {
                     opacity: 1;
+                }
+            }
+
+            .animation-stage {
+                display: flex;
+                align-items: center;
+                width: 220px;
+                max-width: 100%;
+                height: 100px;
+                overflow: hidden;
+            }
+
+            .keyframes-demo {
+                width: 72px;
+                animation: 2.4s ease-in-out infinite alternate slide-and-fade;
+            }
+
+            @keyframes slide-and-fade {
+                from {
+                    transform: translateX(0);
+                    opacity: 0.2;
+                }
+                50% {
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(140px);
+                    opacity: 1;
+                }
+            }
+
+            .animation-samples {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: flex-end;
+                gap: 20px;
+            }
+
+            .animation-sample {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 4px;
+                font-size: 12px;
+                text-align: center;
+            }
+
+            .animation-sample img {
+                width: 64px;
+            }
+
+            .bounce-demo {
+                animation: 1s ease-in-out infinite alternate bounce;
+            }
+
+            @keyframes bounce {
+                from {
+                    transform: translateY(0);
+                }
+                to {
+                    transform: translateY(-24px);
+                }
+            }
+
+            .spin-demo {
+                animation: 2s linear infinite spin;
+            }
+
+            @keyframes spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+
+            .pulse-demo {
+                animation: 1.2s ease-in-out infinite pulse;
+            }
+
+            @keyframes pulse {
+                0%,
+                100% {
+                    transform: scale(1);
+                }
+                50% {
+                    transform: scale(1.2);
+                }
+            }
+
+            .delay-demo {
+                animation: 1s ease-out 1s both fade-in;
+            }
+
+            .pause-demo {
+                animation: 2s linear infinite spin;
+            }
+
+            .pause-demo:hover {
+                animation-play-state: paused;
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .animation-demo,
+                .keyframes-demo,
+                .bounce-demo,
+                .spin-demo,
+                .pulse-demo,
+                .delay-demo,
+                .pause-demo {
+                    animation: none;
                 }
             }
 
@@ -202,16 +321,6 @@
               .css-container {
                 width: 100%;
               }
-            }
-
-            /* material symbols */
-            .material-symbols-outlined {
-                font-size: 18px;
-                font-variation-settings:
-                    "FILL" 0,
-                    "wght" 400,
-                    "GRAD" 0,
-                    "opsz" 20;
             }
         </style>
     </head>
@@ -386,7 +495,7 @@
                                   コード例
                                   
                                   &lt;div class="card"&gt;
-                                    &nbsp;&nbsp;&lt;p&gt;まとめた要素&lt;/p&gt;
+                                  &nbsp;&nbsp;&lt;p&gt;まとめた要素&lt;/p&gt;
                                   &lt;/div&gt;
                                 </code>
                             </pre>
@@ -394,10 +503,81 @@
                         <img class="demo" src="img/div-el.png" />
                     </div>
                 </div>
+
+                <div class="card">
+                    <h3>style</h3>
+                    <div class="detail-block">
+                        <div class="detail">
+                            <p>
+                                この後説明するCSSを書く場所。
+                                CSSはこのタグの範囲内でしか書けない。
+                            </p>
+                            <p>
+                                詳細
+                                <a href="https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/div">
+                                    MDN Document <span class="material-symbols-outlined">open_in_new</span>
+                                </a>
+                            </p>
+                            <pre>
+                                <code>
+                                  コード例
+                                  
+                                  &lt;style&gt;
+                                  &nbsp;&nbsp;.class-name {
+                                  &nbsp;&nbsp;&nbsp;&nbsp;/* ここにCSSを書く */
+                                  &nbsp;&nbsp;}
+                                  &lt;/style&gt;
+                                </code>
+                            </pre>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <h2>CSS</h2>
             <div class="css-container">
+                <div class="card">
+                    <h3>class</h3>
+                    <div class="detail-block">
+                        <div class="detail">
+                            <p>
+                               cssの設定を適応する要素を決めることができる。<br>
+                               htmlの要素(&lt;h1&gt;, &lt;div&gt;など)の&lt;&gt;の中に<br>
+                               class="class-name"の形で名前をつけることができる。<br>
+                               <br>
+                               HTMLの&lt;style&gt;の中で<br>
+                               .class-name {}で設定する要素の名前を選び、{}の中に<br>
+                               この後に説明するCSSを書いていく。<br>
+                               (class-nameは自由に変更できる。)<br>
+                            </p>
+                            <p>
+                                詳細
+                                <a href="https://developer.mozilla.org/ja/docs/Web/CSS/Reference/Selectors/Class_selectors">
+                                    MDN Document <span class="material-symbols-outlined">open_in_new</span>
+                                </a>
+                            </p>
+                            <pre>
+                                <code>
+                                コード例
+                              
+                                # HTML
+                                &lt;h3 class="main-text"&gt;これは本文だよ〜&lt;/p&gt;
+
+                                # CSS
+                                .main-text {
+                                &nbsp;&nbsp;color: blue;
+                                }
+                                </code>
+                            </pre>
+                        </div>
+                        <style>
+                            .main-text {
+                                color: blue;
+                            }
+                        </style>
+                        <h3 class="demo main-text">これは本文だよ〜</p>
+                    </div>
+                </div>
                 <div class="card">
                     <h3>background</h3>
                     <div class="detail-block">
@@ -584,9 +764,13 @@
                     <div class="detail-block">
                         <div class="detail">
                             <p>
-                                アニメーションをまとめて指定できるショートハンド。<br />
-                                @keyframes で定義した名前・再生時間・イージング・<br />
-                                繰り返し回数などを 1 行で指定できる。<br />
+                                要素を自動で動かすための指定。<br />
+                                動きの名前と、何秒かけて動くかを書くと再生される。<br />
+                            </p>
+                            <p>
+                                時間は 1 つ目が「動く時間」、<br />
+                                2 つ目が「動き始めるまでの待ち時間」。<br />
+                                動く時間を書き忘れると 0 秒になり、何も動かない。<br />
                             </p>
                             <p>
                                 詳細
@@ -598,11 +782,89 @@
                                 <code>
                                   コード例
                                   
-                                  animation: fade-in 3s ease-out infinite;
+                                  /* 3 秒で往復。始めと終わりはゆっくり */
+                                  animation: 3s ease-in-out infinite alternate fade-in;
                                 </code>
                             </pre>
                         </div>
-                        <img class="demo animation-demo" src="img/test-image.png" />
+                        <img class="demo animation-demo" src="img/test-image.png" alt="" />
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>@keyframes</h3>
+                    <div class="detail-block">
+                        <div class="detail">
+                            <p>
+                                動きの始まりと終わりの状態を書く場所。<br />
+                                0%（from）が始まり、100%（to）が終わり。<br />
+                                間の動きはブラウザが自動でつないでくれる。<br />
+                            </p>
+                            <p>
+                                途中の状態を決めたい時は 50% のように書く。<br />
+                                animation に同じ名前を書くと再生される。<br />
+                                他の指定の中ではなく、CSS の一番外側に書く。<br />
+                                名前は大文字と小文字を区別する。<br />
+                            </p>
+                            <p>
+                                詳細
+                                <a href="https://developer.mozilla.org/ja/docs/Web/CSS/@keyframes">
+                                    MDN Document <span class="material-symbols-outlined">open_in_new</span>
+                                </a>
+                            </p>
+                            <pre>
+                                <code>
+                                  コード例
+                                  
+                                  animation: 2.4s ease-in-out infinite alternate slide-and-fade;
+
+                                  @keyframes slide-and-fade {
+                                  &nbsp;&nbsp;from { transform: translateX(0); opacity: 0.2; }
+                                  &nbsp;&nbsp;50%  { opacity: 1; }
+                                  &nbsp;&nbsp;to   { transform: translateX(140px); opacity: 1; }
+                                  }
+                                </code>
+                            </pre>
+                        </div>
+                        <div class="demo animation-stage">
+                            <img class="keyframes-demo" src="img/test-image.png" alt="" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>animation の例</h3>
+                    <div class="detail-block">
+                        <div class="detail">
+                            <p>
+                                値を変えると動き方が変わる。<br />
+                                下は、往復する・回転する・大きくなる・<br />
+                                1 秒待って表示される例。<br />
+                                回転する画像は、マウスを乗せると止まる。<br />
+                            </p>
+                        </div>
+                        <div class="animation-samples">
+                            <div class="animation-sample">
+                                <img class="bounce-demo" src="img/test-image.png" alt="" />
+                                <p>往復</p>
+                            </div>
+                            <div class="animation-sample">
+                                <img class="spin-demo" src="img/test-image.png" alt="" />
+                                <p>回転</p>
+                            </div>
+                            <div class="animation-sample">
+                                <img class="pulse-demo" src="img/test-image.png" alt="" />
+                                <p>拡大</p>
+                            </div>
+                            <div class="animation-sample">
+                                <img class="delay-demo" src="img/test-image.png" alt="" />
+                                <p>1 秒待つ</p>
+                            </div>
+                            <div class="animation-sample">
+                                <img class="pause-demo" src="img/test-image.png" alt="" />
+                                <p>乗せると止まる</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
