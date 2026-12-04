@@ -127,6 +127,26 @@
                 height: 30vh; 
             }
 
+            .position-stage {
+                position: relative;
+                width: 300px;
+                height: 160px;
+                border: cadetblue solid 2px;
+            }
+
+            .position-text {
+                padding: 6px 12px;
+            }
+
+            .position-box {
+                position: absolute;
+                right: 0;
+                bottom: 0;
+                padding: 6px 12px;
+                background: #9932cc;
+                color: white;
+            }
+
             .animation-demo {
                 animation: 3s ease-in-out infinite alternate fade-in;
             }
@@ -754,6 +774,53 @@
                                 <p class="height-one">---></p>
                                 <p class="height-two">200px</p>
                                 <p class="height-three"><---</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>position</h3>
+                    <div class="detail-block">
+                        <div class="detail">
+                            <p>
+                                要素の置き方(どこを基準に置くか)を指定する。<br />
+                                static・relative・absolute・fixed・sticky が使える。<br />
+                            </p>
+                            <p>
+                                static は通常の並び順で、relative は元の位置を基準に<br />
+                                top や left でずらせる。<br />
+                                absolute は一番近い入れ物 (position が static でない要素) を<br />
+                                基準に置かれ、元の並びから外れる。<br />
+                                fixed は画面を基準に固定され、スクロールしても動かない。<br />
+                                sticky は通常の並びのまま、スクロールすると貼り付く。<br />
+                            </p>
+                            <p>
+                                詳細
+                                <a href="https://developer.mozilla.org/ja/docs/Web/CSS/position">
+                                    MDN Document <span class="material-symbols-outlined">open_in_new</span>
+                                </a>
+                            </p>
+                            <pre>
+                                <code>
+                                  コード例
+
+                                  .position-stage {
+                                  &nbsp;&nbsp;position: relative; /* 基準にする入れ物 */
+                                  }
+
+                                  .position-box {
+                                  &nbsp;&nbsp;position: absolute;
+                                  &nbsp;&nbsp;right: 0;
+                                  &nbsp;&nbsp;bottom: 0;
+                                  }
+                                </code>
+                            </pre>
+                        </div>
+                        <div class="demo position-stage">
+                            <p class="position-text">通常の流れ</p>
+                            <div class="position-box">
+                                <p>absolute</p>
                             </div>
                         </div>
                     </div>
